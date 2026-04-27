@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career OS</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+  text-align:center;
+}
+
+.container{
+  max-width:600px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:#1f2937;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:8px;
+  border:none;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  background:#22c55e;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.job{
+  background:#111827;
+  padding:10px;
+  margin-top:10px;
+  border-radius:10px;
+  text-align:left;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🚀 AI Career OS</h2>
+<p>Ausbildung Finder (Deutschland)</p>
+
+<div class="card">
+
+<input id="name" placeholder="Name">
+
+<select id="role">
+  <option value="Elektroniker">Elektroniker</option>
+  <option value="Anlagenmechaniker">Anlagenmechaniker</option>
+</select>
+
+<textarea id="jobs" rows="5" placeholder="Jobs (jede Zeile ein Unternehmen)"></textarea>
+
+<button onclick="run()">Analyse starten</button>
+
+</div>
+
+<div id="out"></div>
+
+</div>
+
+<script>
+
+function score(job, role){
+  let s = 40;
+
+  job = job.toLowerCase();
+
+  if(job.includes("elektr")) s += 25;
+  if(job.includes("mechan")) s += 25;
+  if(job.includes("technik")) s += 10;
+
+  if(role === "Elektroniker" && job.includes("elektr")) s += 15;
+  if(role === "Anlagenmechaniker" && job.includes("mechan")) s += 15;
+
+  return Math.min(100, s);
+}
+
+function run(){
+  const name = document.getElementById("name").value || "Ich";
+  const role = document.getElementById("role").value;
+  const jobs = document.getElementById("jobs").value.split("\n");
+
+  let out = "";
+
+  for(let j of jobs){
+    if(!j.trim()) continue;
+
+    const s = score(j, role);
+
+    out += `
+      <div class="job">
+        <b>${j}</b><br>
+        Score: ${s}<br><br>
+        Bewerbung:<br>
+        Sehr geehrte Damen und Herren,<br>
+        ich bewerbe mich als ${role} bei ${j}.<br><br>
+        Mit freundlichen Grüßen<br>
+        ${name}
+      </div>
+    `;
+  }
+
+  document.getElementById("out").innerHTML = out;
+}
+
+</script>
+
+</body>
+</html>
